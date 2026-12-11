@@ -12,7 +12,6 @@ internal static class CommandLine
 		var app = ReplApp.Create().UseCliProfile().WithDescription("Search your Markdown documents and administer one running index.");
 		app.Options(options =>
 		{
-			options.Interactive.InteractivePolicy = InteractivePolicy.Prevent;
 			options.Output.BannerEnabled = false;
 			// A server that fails belongs in the container log with its full diagnostic. A client command's failure,
 			// such as no server on the pipe, is already explained by the framework's one-line error.

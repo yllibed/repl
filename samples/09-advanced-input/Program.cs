@@ -38,8 +38,7 @@ var app = ReplApp.Create(prepared, services =>
 	})
 	.WithDescription("Advanced input: adapt a legacy CLI inside a larger application.")
 	.WithBanner("Type demo for a walkthrough. Try /find \"hello world\" 3, then press Tab.")
-	.UseDefaultInteractive()
-	.UseCliProfile();
+	.UseDefaultInteractive();
 
 app.UseStartupHook((ReplStartupContext context, SampleStartupOptions options, SearchIndex search) =>
 {

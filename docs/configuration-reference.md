@@ -77,9 +77,21 @@ Extension method on `ReplApp`. Registers a typed class whose public settable pro
 Accessed via `ReplOptions.Interactive`.
 
 - `Prompt` (`string`, default: `">"`) — REPL prompt text.
-- `InteractivePolicy` (`InteractivePolicy`, default: `Auto`) — Controls interactive mode activation: `Auto`, `Always`, or `Never`.
+- `InteractivePolicy` (`InteractivePolicy`, default: `Auto`) — Controls interactive mode activation: `Auto`, `Force`, or `Prevent`. The `--interactive` and `--no-interactive` flags override it for one run.
 - `HistoryProvider` (`IHistoryProvider?`, default: `null`) — Custom history provider.
 - `Autocomplete` (`AutocompleteOptions`) — Nested autocomplete options (see below).
+
+### Profiles and the interaction mode
+
+> **Changed in 0.13.** `UseCliProfile()` sets `InteractivePolicy.Prevent`: launched without a command, or with only a context such as `myapp contact`, the app prints help instead of opening the interactive loop, and a hosted session (remote terminal, WebSocket, Telnet) prints help and ends. Before 0.13 it left the loop on, like `UseDefaultInteractive()`. Profiles also assign only the settings that define them: `UseCliProfile()` no longer resets `DefaultFormat` and `BannerEnabled`, `UseDefaultInteractive()` no longer resets `Prompt`, and `UseEmbeddedConsoleProfile()` no longer sets `InteractivePolicy`. So `UseSpectreConsole().UseCliProfile()` now keeps Spectre output as the default format; set `options.Output.DefaultFormat = "human"` to keep plain output.
+
+| Profile | `InteractivePolicy` | Also sets |
+|---|---|---|
+| `UseDefaultInteractive()` | `Auto` | Process signals `Automatic` |
+| `UseCliProfile()` | `Prevent` | Process signals `Automatic` |
+| `UseEmbeddedConsoleProfile()` | Unchanged | `exit` ambient command off, process signals `None` |
+
+The last profile that names an interaction mode decides it, overwriting any `InteractivePolicy` set before; every other setting made before a profile stays. Do not apply `UseCliProfile()` to an app that hosts sessions: `UseEmbeddedConsoleProfile()` applied after it does not undo `Prevent`. Use `UseEmbeddedConsoleProfile()` instead, or set `InteractivePolicy.Auto` after the profile. An app that chained `UseDefaultInteractive().UseCliProfile()` and wants to keep its loop drops `UseCliProfile()`: `UseDefaultInteractive()` takes the same process-signal ownership.
 
 ### AutocompleteOptions
 

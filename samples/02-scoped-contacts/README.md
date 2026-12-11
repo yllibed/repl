@@ -121,8 +121,7 @@ var app = ReplApp.Create(services =>
     services.AddSingleton<IContactStore, InMemoryContactStore>();
 })
     .WithDescription("Scoped contacts sample: dynamic contact scope with DI-backed storage.")
-    .UseDefaultInteractive()
-    .UseCliProfile();
+    .UseDefaultInteractive();
 
 app.Context(
     "contact",

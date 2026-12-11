@@ -7,9 +7,7 @@ public sealed class Given_ReplRuntime
 	[Description("Regression guard: verifies running known command so that exit code is zero.")]
 	public void When_RunningKnownCommand_Then_ExitCodeIsZero()
 	{
-		var sut = ReplApp.Create()
-			.UseDefaultInteractive()
-			.UseCliProfile();
+		var sut = ReplApp.Create().UseCliProfile();
 
 		sut.Map("hello", () => "world");
 

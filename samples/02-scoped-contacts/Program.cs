@@ -26,7 +26,6 @@ var app = ReplApp.Create(services =>
 		  Then: contact Alice (enters scope), show, remove
 		""")
 	.UseDefaultInteractive()
-	.UseCliProfile()
 	.Options(o => o.AmbientCommands.MapAmbient(
 		"clear",
 		[Description("Clear the screen")]
