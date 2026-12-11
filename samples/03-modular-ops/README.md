@@ -133,8 +133,7 @@ var app = ReplApp.Create(services =>
     // Open-generic store registration:
     services.AddSingleton(typeof(IEntityStore<>), typeof(InMemoryEntityStore<>));
 })
-.UseDefaultInteractive()
-.UseCliProfile();
+.UseDefaultInteractive();
 
 // Mount the same CRUD module three times:
 app.Context("client", m => m.MapModule<EntityCrudModule<Client>>());

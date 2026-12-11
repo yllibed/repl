@@ -37,7 +37,6 @@ var app = ReplApp.Create(services =>
 		  Also: ops status, ops ping
 		""")
 	.UseDefaultInteractive()
-	.UseCliProfile()
 	.MapModule<OpsModule>();
 
 // Same module code, mounted three times with different TEntity.

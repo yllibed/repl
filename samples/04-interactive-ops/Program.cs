@@ -53,7 +53,6 @@ var app = ReplApp.Create(services =>
 		  Try: clear                 (custom ambient command)
 		""")
 	.UseDefaultInteractive()
-	.UseCliProfile()
 	.Options(o => o.AmbientCommands.MapAmbient(
 		"clear",
 		async (IReplInteractionChannel channel, CancellationToken ct) =>

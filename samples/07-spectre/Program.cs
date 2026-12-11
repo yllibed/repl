@@ -19,7 +19,6 @@ var app = ReplApp.Create(services =>
 	})
 	.UseTerminalIntegration()
 	.UseDefaultInteractive()
-	.UseCliProfile()
 	.UseSpectreConsole();
 
 // ──────────────────────────────────────────────────────────────

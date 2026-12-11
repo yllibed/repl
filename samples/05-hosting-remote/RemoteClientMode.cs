@@ -11,11 +11,7 @@ internal static class RemoteClientMode
 	{
 		var app = ReplApp.Create().UseCliProfile()
 			.WithDescription("Connect to the existing hosting sample without starting another server.");
-		app.Options(options =>
-		{
-			options.Interactive.InteractivePolicy = InteractivePolicy.Prevent;
-			options.Output.BannerEnabled = false;
-		});
+		app.Options(options => options.Output.BannerEnabled = false);
 		app.UseArgumentPreprocessor((input, _) => input.Arguments switch
 		{
 			["--remote-console", ..] => ArgumentPreprocessingResult.Replace(["console", .. input.Arguments.Skip(1)]),
